@@ -1,0 +1,81 @@
+                       List of Observations with Inconsistent Values in RegularMedicine Variable                       1
+                                                                                    08:00 Monday, December 7, 2026
+
+Age            Alcohol  BPLevel   Diabetic      Family_Diabetes  Gender  JunkFood      PhysicallyActive  RegularMedicine  Smoking  Stress        UriationFreq  highBP       BMI  Pdiabetes  Pregancies     Sleep  SoundSleep
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+60-or-above    no       Low       yes           yes              Female  very_often    none              o                no       always        quite_often   yes           29          .           1         6           4
+
+                                                     -----END-----
+
+                      Number of Observations with Inconsistent Values in RegularMedicine Variable                      2
+                                                                                    08:00 Monday, December 7, 2026
+
+   Number of
+Observations
+------------
+           1
+
+                                                     -----END-----
+
+                      Number of Observations with Inconsistent Values in RegularMedicine Variable                      3
+                                                                                    08:00 Monday, December 7, 2026
+
+   Number of
+Observations
+------------
+           0
+
+                                                     -----END-----
+
+                        Counts of Observations for Each Value Group in RegularMedicine Variable                        4
+                                                                                    08:00 Monday, December 7, 2026
+
+                    Number of
+RegularMedicine  Observations
+-----------------------------
+no                         10
+yes                         5
+
+                                                     -----END-----
+
+                           List of Observations with Inconsistent Values in BPLevel Variable                           5
+                                                                                    08:00 Monday, December 7, 2026
+
+Age            Alcohol  BPLevel   Diabetic      Family_Diabetes  Gender  JunkFood      PhysicallyActive  RegularMedicine  Smoking  Stress        UriationFreq  highBP       BMI  Pdiabetes  Pregancies     Sleep  SoundSleep
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+60-or-above    yes      High      yes           yes              Male    often         one_hr            yes              yes      very_often    quite_often   yes           31          0           0         7           5
+60-or-above    no       Low       yes           yes              Female  very_often    none              no               no       always        quite_often   yes           29          .           1         6           4
+
+                                                     -----END-----
+
+                          Number of Observations with Inconsistent Values in BPLevel Variable                          6
+                                                                                    08:00 Monday, December 7, 2026
+
+   Number of
+Observations
+------------
+           2
+
+                                                     -----END-----
+
+                          Number of Observations with Inconsistent Values in BPLevel Variable                          7
+                                                                                    08:00 Monday, December 7, 2026
+
+   Number of
+Observations
+------------
+           0
+
+                                                     -----END-----
+
+                            Counts of Observations for Each Value Group in BPLevel Variable                            8
+                                                                                    08:00 Monday, December 7, 2026
+
+             Number of
+BPLevel   Observations
+----------------------
+high                 5
+low                  3
+normal               7
+
+                                                     -----END-----

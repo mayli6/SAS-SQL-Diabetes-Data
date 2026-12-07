@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_part2_dictionary",
+  "source_file": "Part2.sas",
+  "source_blob_sha": "53fcfcfb5bd5461ae033ec187c5d68972f7d4e63",
+  "source_commit": "98137919a482cf2091456bd6e9bde0d4bf638d46",
+  "notes": "Part2.sas lines 11-193 (chapter 4: DICTIONARY tables, view, RENAME) unmodified; autoexec builds a mock DIABETES_DS_IMP"
+}

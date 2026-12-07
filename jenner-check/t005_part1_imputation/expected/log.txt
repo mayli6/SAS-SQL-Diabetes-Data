@@ -1,0 +1,312 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* mock sample standing in for the external DMFT4992 library (Kaggle diabetes survey shape) */
+5          libname DMFT4992 ".";
+NOTE: Library DMFT4992 assigned path=..
+6
+7          data DMFT4992.DIABETES_DS;
+8            length Age $13 Alcohol $4 BPLevel $8 Diabetic $12 Family_Diabetes $4 Gender $6
+9                   JunkFood $12 PhysicallyActive $12 RegularMedicine $4 Smoking $4 Stress $12
+10                  UriationFreq $12 highBP $4;
+11           input Age $ Alcohol $ BPLevel $ Diabetic $ Family_Diabetes $ Gender $ JunkFood $
+12                 PhysicallyActive $ RegularMedicine $ Smoking $ Stress $ UriationFreq $ highBP $
+13                 BMI Pdiabetes Pregancies Sleep SoundSleep;
+14           datalines;
+30         ;
+31         run;
+NOTE: DATA DMFT4992.DIABETES_DS
+
+NOTE: Processing inline DATALINES (15 lines)
+NOTE: Invalid data for BMI in line 15 78-80.
+RULE:     ----+----1----+----2----+----3----+----4----+----5----+----6----+----7----+----8----+----9----+----0
+15        50-59 no high no yes Male occasionally one_hr no no no sometimes quite_often yes 27 0 0 6 4
+Age=50-59 Alcohol=no BPLevel=high Diabetic=no Family_Diabetes=yes Gender=Male JunkFood=occasionally
+PhysicallyActive=one_hr RegularMedicine=no Smoking=no Stress=no UriationFreq=sometimes highBP=quit BMI=. Pdiabetes=27
+Pregancies=0 Sleep=0 SoundSleep=6 _ERROR_=1 _N_=1
+
+NOTE: The data set DMFT4992.DIABETES_DS has 15 observations and 18 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+32
+33         /*8.6.2 - Duplication of Original Dataset Before Missing Values Imputation*/
+34         PROC SQL;
+35
+36         CREATE TABLE DMFT4992.DIABETES_DS_IMP AS
+37         SELECT * FROM DMFT4992.DIABETES_DS;
+38
+39         QUIT;
+NOTE: PROC SQL 
+
+NOTE: Table DMFT4992.DIABETES_DS_IMP created, with 15 rows and 18 columns.
+NOTE: PROC SQL statement used.
+40
+41         /**************************************************/
+42
+43         /*8.6.3 - Imputation of Missing Values Found in Categorical Variable - Diabetic*/
+44         /*Step 1 - Before Imputation - Find Observations with Missing Values*/
+45         PROC SQL;
+46
+47         TITLE1 'List of Observations with Missing Values in Diabetic Variable';
+48         FOOTNOTE '-----END-----';
+49         SELECT * FROM DMFT4992.DIABETES_DS_IMP
+50         WHERE ( ( Diabetic IS MISSING ) OR
+51         		( Diabetic IS NULL ) OR
+52         		( Diabetic EQ ' ') );
+53
+54         QUIT;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+55
+56         PROC SQL;
+57
+58         TITLE1 'Number of Observations with Missing Values in Diabetic Variable';
+59         FOOTNOTE '-----END-----';
+60         SELECT COUNT(*) Label 'Number of Observations'
+61         FROM DMFT4992.DIABETES_DS_IMP
+62         WHERE ( ( Diabetic IS MISSING ) OR
+63         		( Diabetic IS NULL ) OR
+64         		( Diabetic EQ ' ') );
+65
+66         QUIT;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+67
+68
+69         /*Step 2 - Create a New Dataset to Store Diabetic Variable and Number of Participants*/
+70         PROC SQL;
+71
+72         CREATE TABLE DMFT4992.DIABETES_DS_IMP_DIABETIC_MODE AS
+73         SELECT Diabetic, COUNT(*) AS No_of_participants
+74         FROM DMFT4992.DIABETES_DS_IMP
+75         WHERE ( ( Diabetic IS NOT MISSING ) OR
+76         		( Diabetic IS NOT NULL ) OR
+77         		( Diabetic NE ' ') )
+78         GROUP BY Diabetic;
+79
+80         QUIT;
+NOTE: PROC SQL 
+
+NOTE: Table DMFT4992.DIABETES_DS_IMP_DIABETIC_MODE created, with 2 rows and 2 columns.
+NOTE: PROC SQL statement used.
+81
+82
+83         /*Step 3 - Display Contents of Dataset DIABETES_DS_IMP_DIABETIC_MODE*/
+84         PROC SQL;
+85
+86         TITLE1 'Contents in DIABETES_DS_IMP_DIABETIC_MODE Dataset';
+87         FOOTNOTE '-----END-----';
+88         SELECT *
+89         FROM DMFT4992.DIABETES_DS_IMP_DIABETIC_MODE;
+90
+91         QUIT;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+92
+93
+94         /*Step 4 - Impute Missing Values Found in Diabetic Variable*/
+95         PROC SQL;
+96
+97         UPDATE DMFT4992.DIABETES_DS_IMP
+98         SET Diabetic = ( SELECT Diabetic
+99         				 FROM DMFT4992.DIABETES_DS_IMP_DIABETIC_MODE
+100        				 WHERE No_of_participants EQ ( SELECT MAX(No_of_participants) AS Diabetic_mode
+101        							  				   FROM DMFT4992.DIABETES_DS_IMP_DIABETIC_MODE ) )
+102        							  				   /*Sub-program to find highest number*/
+103
+104        WHERE ( ( Diabetic IS MISSING ) OR
+105        		( Diabetic IS NULL ) OR
+106        		( Diabetic EQ ' ') );
+107
+108        QUIT;
+NOTE: PROC SQL 
+
+NOTE: 1 row(s) updated in DMFT4992.DIABETES_DS_IMP.
+NOTE: PROC SQL statement used.
+109
+110
+111        /*Step 5 - After Imputation - Find Observations with Missing Values*/
+112        PROC SQL;
+113
+114        TITLE1 'List of Observations with Missing Values in Diabetic Variable';
+115        FOOTNOTE '-----END-----';
+116        SELECT * FROM DMFT4992.DIABETES_DS_IMP
+117        WHERE ( ( Diabetic IS MISSING ) OR
+118        		( Diabetic IS NULL ) OR
+119        		( Diabetic EQ ' ') );
+120
+121        QUIT;
+NOTE: PROC SQL 
+
+NOTE: No rows were selected.
+NOTE: PROC SQL statement used.
+122
+123        PROC SQL;
+124
+125        TITLE1 'Number of Observations with Missing Values in Diabetic Variable';
+126        FOOTNOTE '-----END-----';
+127        SELECT COUNT(*) Label 'Number of Observations'
+128        FROM DMFT4992.DIABETES_DS_IMP
+129        WHERE ( ( Diabetic IS MISSING ) OR
+130        		( Diabetic IS NULL ) OR
+131        		( Diabetic EQ ' ') );
+132
+133        QUIT;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+134
+135        /**************************************************/
+136
+137        /*8.6.4 - Imputation of Missing Values Found in Continuous Variable - BMI*/
+138        /*Step 1 - Before Imputation - Find Observations with Missing Values*/
+139        PROC SQL;
+140
+141        TITLE1 'List of Observations with Missing Values in BMI Variable';
+142        FOOTNOTE '-----END-----';
+143        SELECT * FROM DMFT4992.DIABETES_DS_IMP
+144        WHERE ( ( BMI IS MISSING ) OR
+145        		( BMI EQ . ) );
+146
+147        QUIT;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+148
+149        PROC SQL;
+150
+151        TITLE1 'Number of Observations with Missing Values in BMI Variable';
+152        FOOTNOTE '-----END-----';
+153        SELECT COUNT(*) Label 'Number of Observations'
+154        FROM DMFT4992.DIABETES_DS_IMP
+155        WHERE ( ( BMI IS MISSING ) OR
+156        		( BMI EQ . ) );
+157
+158        QUIT;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+159
+160
+161        /*Step 2 - Impute Missing Values Found in BMI Variable*/
+162        PROC STDIZE DATA=DMFT4992.DIABETES_DS_IMP REPONLY
+163
+164        METHOD=MEAN OUT=DMFT4992.DIABETES_DS_IMP;
+165        VAR BMI;
+166
+167        QUIT;
+NOTE: PROC STDIZE data=DMFT4992.DIABETES_DS_IMP
+
+NOTE: PROC STDIZE: Wrote 15 rows to DMFT4992.DIABETES_DS_IMP
+168
+169
+170        /*Step 3 - After Imputation - Find Observations with Missing Values*/
+171        PROC SQL;
+172
+173        TITLE1 'List of Observations with Missing Values in BMI Variable';
+174        FOOTNOTE '-----END-----';
+175        SELECT * FROM DMFT4992.DIABETES_DS_IMP
+176        WHERE ( ( BMI IS MISSING ) OR
+177        		( BMI EQ . ) );
+178
+179        QUIT;
+NOTE: PROC SQL 
+
+NOTE: No rows were selected.
+NOTE: PROC SQL statement used.
+180
+181        PROC SQL;
+182
+183        TITLE1 'Number of Observations with Missing Values in BMI Variable';
+184        FOOTNOTE '-----END-----';
+185        SELECT COUNT(*) Label 'Number of Observations'
+186        FROM DMFT4992.DIABETES_DS_IMP
+187        WHERE ( ( BMI IS MISSING ) OR
+188        		( BMI EQ . ) );
+189
+190        QUIT;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+191
+192        /**************************************************/
+193
+194        /*8.6.5 - Imputation of Missing Values Found in Continuous Variable - Pregancies*/
+195        /*Step 1 - Before Imputation - Find Observations with Missing Values*/
+196        PROC SQL;
+197
+198        TITLE1 'List of Observations with Missing Values in Pregancies Variable';
+199        FOOTNOTE '-----END-----';
+200        SELECT * FROM DMFT4992.DIABETES_DS_IMP
+201        WHERE ( ( Pregancies IS MISSING ) OR
+202        		( Pregancies EQ . ) );
+203
+204        QUIT;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+205
+206        PROC SQL;
+207
+208        TITLE1 'Number of Observations with Missing Values in Pregancies Variable';
+209        FOOTNOTE '-----END-----';
+210        SELECT COUNT(*) Label 'Number of Observations'
+211        FROM DMFT4992.DIABETES_DS_IMP
+212        WHERE ( ( Pregancies IS MISSING ) OR
+213        		( Pregancies EQ . ) );
+214
+215        QUIT;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+216
+217
+218        /*Step 2 - Impute Missing Values Found in Pregancies Variable*/
+219        PROC STDIZE DATA=DMFT4992.DIABETES_DS_IMP REPONLY
+220
+221        METHOD=MEDIAN OUT=DMFT4992.DIABETES_DS_IMP;
+222        VAR Pregancies;
+223
+224        QUIT;
+NOTE: PROC STDIZE data=DMFT4992.DIABETES_DS_IMP
+
+NOTE: PROC STDIZE: Wrote 15 rows to DMFT4992.DIABETES_DS_IMP
+225
+226
+227        /*Step 3 - After Imputation - Find Observations with Missing Values*/
+228        PROC SQL;
+229
+230        TITLE1 'List of Observations with Missing Values in Pregancies Variable';
+231        FOOTNOTE '-----END-----';
+232        SELECT * FROM DMFT4992.DIABETES_DS_IMP
+233        WHERE ( ( Pregancies IS MISSING ) OR
+234        		( Pregancies EQ . ) );
+235
+236        QUIT;
+NOTE: PROC SQL 
+
+NOTE: No rows were selected.
+NOTE: PROC SQL statement used.
+237
+238        PROC SQL;
+239
+240        TITLE1 'Number of Observations with Missing Values in Pregancies Variable';
+241        FOOTNOTE '-----END-----';
+242        SELECT COUNT(*) Label 'Number of Observations'
+243        FROM DMFT4992.DIABETES_DS_IMP
+244        WHERE ( ( Pregancies IS MISSING ) OR
+245        		( Pregancies EQ . ) );
+246
+247        QUIT;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+248
+249
+250        /**************************************************/
+251

@@ -1,0 +1,425 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* mock sample standing in for the external DMFT4992 library (Kaggle diabetes survey shape) */
+5          libname DMFT4992 ".";
+NOTE: Library DMFT4992 assigned path=..
+6
+7          data DMFT4992.DIABETES_DS;
+8            length Age $13 Alcohol $4 BPLevel $8 Diabetic $12 Family_Diabetes $4 Gender $6
+9                   JunkFood $12 PhysicallyActive $12 RegularMedicine $4 Smoking $4 Stress $12
+10                  UriationFreq $12 highBP $4;
+11           input Age $ Alcohol $ BPLevel $ Diabetic $ Family_Diabetes $ Gender $ JunkFood $
+12                 PhysicallyActive $ RegularMedicine $ Smoking $ Stress $ UriationFreq $ highBP $
+13                 BMI Pdiabetes Pregancies Sleep SoundSleep;
+14           datalines;
+30         ;
+31         run;
+NOTE: DATA DMFT4992.DIABETES_DS
+
+NOTE: Processing inline DATALINES (15 lines)
+NOTE: Invalid data for BMI in line 15 78-80.
+RULE:     ----+----1----+----2----+----3----+----4----+----5----+----6----+----7----+----8----+----9----+----0
+15        50-59 no high no yes Male occasionally one_hr no no no sometimes quite_often yes 27 0 0 6 4
+Age=50-59 Alcohol=no BPLevel=high Diabetic=no Family_Diabetes=yes Gender=Male JunkFood=occasionally
+PhysicallyActive=one_hr RegularMedicine=no Smoking=no Stress=no UriationFreq=sometimes highBP=quit BMI=. Pdiabetes=27
+Pregancies=0 Sleep=0 SoundSleep=6 _ERROR_=1 _N_=1
+
+NOTE: The data set DMFT4992.DIABETES_DS has 15 observations and 18 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+32
+33         /*8.1 - Analysis of Variables Found in Dataset – DIABETES_DS*/
+34         TITLE1 'Structure Display of DIABETES_DS Dataset';
+35         TITLE2 '(Data Dictionary)';
+36         FOOTNOTE '-----END-----';
+37
+38         PROC CONTENTS DATA = DMFT4992.DIABETES_DS;
+39         RUN;
+NOTE: PROC CONTENTS data=DMFT4992.DIABETES_DS
+
+40
+41         /**************************************************/
+42
+43         /*8.2 - Univariate Analysis on Categorical Variables*/
+44         /*Categorical Variable 1 - Age*/
+45         TITLE 'Univariate Analysis of Categorical Variable - Age';
+46         PROC FREQ DATA = DMFT4992.DIABETES_DS;
+47         TABLE Age;
+48         RUN;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+49         ODS GRAPHICS / RESET WIDTH=4.0 IN HEIGHT=3.0 IN IMAGEMAP;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (width=4in, height=3in, format=SVG).
+50         PROC SGPLOT DATA = DMFT4992.DIABETES_DS;
+51         VBAR Age;
+52         TITLE1 'Frequency of Age Ranges in DIABETES_DS';
+53         RUN;
+NOTE: PROC SGPLOT data=DMFT4992.DIABETES_DS
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot.svg
+54
+55         /**************************************************/
+56
+57         /*Categorical Variable 2 - Alcohol*/
+58         TITLE 'Univariate Analysis of Categorical Variable - Alcohol';
+59         PROC FREQ DATA = DMFT4992.DIABETES_DS;
+60         TABLE Alcohol;
+61         RUN;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+62         ODS GRAPHICS / RESET WIDTH=4.0 IN HEIGHT=3.0 IN IMAGEMAP;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (width=4in, height=3in, format=SVG).
+63         PROC SGPLOT DATA = DMFT4992.DIABETES_DS;
+64         VBAR Alcohol;
+65         TITLE 'Frequency of Alcohol Consumptions in DIABETES_DS';
+66         RUN;
+NOTE: PROC SGPLOT data=DMFT4992.DIABETES_DS
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot.svg
+67
+68         /**************************************************/
+69
+70         /*Categorical Variable 3 - BPLevel*/
+71         TITLE 'Univariate Analysis of Categorical Variable - BPLevel';
+72         PROC FREQ DATA = DMFT4992.DIABETES_DS;
+73         TABLE BPLevel;
+74         RUN;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+75         ODS GRAPHICS / RESET WIDTH=4.0 IN HEIGHT=3.0 IN IMAGEMAP;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (width=4in, height=3in, format=SVG).
+76         PROC SGPLOT DATA = DMFT4992.DIABETES_DS;
+77         VBAR BPLevel;
+78         TITLE 'Frequency of Blood Pressure Levels in DIABETES_DS';
+79         RUN;
+NOTE: PROC SGPLOT data=DMFT4992.DIABETES_DS
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot.svg
+80
+81         /**************************************************/
+82
+83         /*Categorical Variable 4 - Diabetic*/
+84         TITLE 'Univariate Analysis of Categorical Variable - Diabetic';
+85         PROC FREQ DATA = DMFT4992.DIABETES_DS;
+86         TABLE Diabetic;
+87         RUN;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+88         ODS GRAPHICS / RESET WIDTH=4.0 IN HEIGHT=3.0 IN IMAGEMAP;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (width=4in, height=3in, format=SVG).
+89         PROC SGPLOT DATA = DMFT4992.DIABETES_DS;
+90         VBAR Diabetic;
+91         TITLE 'Number of Participants with Diabetes in DIABETES_DS';
+92         RUN;
+NOTE: PROC SGPLOT data=DMFT4992.DIABETES_DS
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot.svg
+93
+94         /**************************************************/
+95
+96         /*Categorical Variable 5 - Family_Diabetes*/
+97         TITLE 'Univariate Analysis of Categorical Variable - Family_Diabetes';
+98         PROC FREQ DATA = DMFT4992.DIABETES_DS;
+99         TABLE Family_Diabetes;
+100        RUN;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+101        ODS GRAPHICS / RESET WIDTH=4.0 IN HEIGHT=3.0 IN IMAGEMAP;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (width=4in, height=3in, format=SVG).
+102        PROC SGPLOT DATA = DMFT4992.DIABETES_DS;
+103        VBAR Family_Diabetes;
+104        TITLE 'Number of Participants with Diabetic Family History in DIABETES_DS';
+105        RUN;
+NOTE: PROC SGPLOT data=DMFT4992.DIABETES_DS
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot.svg
+106
+107        /**************************************************/
+108
+109        /*Categorical Variable 6 - Gender*/
+110        TITLE 'Univariate Analysis of Categorical Variable - Gender';
+111        PROC FREQ DATA = DMFT4992.DIABETES_DS;
+112        TABLE Gender;
+113        RUN;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+114        ODS GRAPHICS / RESET WIDTH=4.0 IN HEIGHT=3.0 IN IMAGEMAP;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (width=4in, height=3in, format=SVG).
+115        PROC SGPLOT DATA = DMFT4992.DIABETES_DS;
+116        VBAR Gender;
+117        TITLE 'Gender Frequency in DIABETES_DS';
+118        RUN;
+NOTE: PROC SGPLOT data=DMFT4992.DIABETES_DS
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot.svg
+119
+120        /**************************************************/
+121
+122        /*Categorical Variable 7 - JunkFood*/
+123        TITLE 'Univariate Analysis of Categorical Variable - JunkFood';
+124        PROC FREQ DATA = DMFT4992.DIABETES_DS;
+125        TABLE JunkFood;
+126        RUN;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+127        ODS GRAPHICS / RESET WIDTH=4.0 IN HEIGHT=3.0 IN IMAGEMAP;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (width=4in, height=3in, format=SVG).
+128        PROC SGPLOT DATA = DMFT4992.DIABETES_DS;
+129        VBAR JunkFood;
+130        TITLE 'Frequency of Junk Food Consumptions in DIABETES_DS';
+131        RUN;
+NOTE: PROC SGPLOT data=DMFT4992.DIABETES_DS
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot.svg
+132
+133        /**************************************************/
+134
+135        /*Categorical Variable 8 - PhysicallyActive*/
+136        TITLE 'Univariate Analysis of Categorical Variable - PhysicallyActive';
+137        PROC FREQ DATA = DMFT4992.DIABETES_DS;
+138        TABLE PhysicallyActive;
+139        RUN;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+140        ODS GRAPHICS / RESET WIDTH=4.0 IN HEIGHT=3.0 IN IMAGEMAP;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (width=4in, height=3in, format=SVG).
+141        PROC SGPLOT DATA = DMFT4992.DIABETES_DS;
+142        VBAR PhysicallyActive;
+143        TITLE 'Frequency of Time Being Physically Active Per Day in DIABETES_DS';
+144        RUN;
+NOTE: PROC SGPLOT data=DMFT4992.DIABETES_DS
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot.svg
+145
+146        /**************************************************/
+147
+148        /*Categorical Variable 9 - RegularMedicine*/
+149        TITLE 'Univariate Analysis of Categorical Variable - RegularMedicine';
+150        PROC FREQ DATA = DMFT4992.DIABETES_DS;
+151        TABLE RegularMedicine;
+152        RUN;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+153        ODS GRAPHICS / RESET WIDTH=4.0 IN HEIGHT=3.0 IN IMAGEMAP;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (width=4in, height=3in, format=SVG).
+154        PROC SGPLOT DATA = DMFT4992.DIABETES_DS;
+155        VBAR RegularMedicine;
+156        TITLE 'Number of Participants with Regular Intake of Medicine in DIABETES_DS';
+157        RUN;
+NOTE: PROC SGPLOT data=DMFT4992.DIABETES_DS
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot.svg
+158
+159        /**************************************************/
+160
+161        /*Categorical Variable 10 - Smoking*/
+162        TITLE 'Univariate Analysis of Categorical Variable - Smoking';
+163        PROC FREQ DATA = DMFT4992.DIABETES_DS;
+164        TABLE Smoking;
+165        RUN;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+166        ODS GRAPHICS / RESET WIDTH=4.0 IN HEIGHT=3.0 IN IMAGEMAP;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (width=4in, height=3in, format=SVG).
+167        PROC SGPLOT DATA = DMFT4992.DIABETES_DS;
+168        VBAR Smoking;
+169        TITLE 'Number of Participants with Smoking Habit in DIABETES_DS';
+170        RUN;
+NOTE: PROC SGPLOT data=DMFT4992.DIABETES_DS
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot.svg
+171
+172        /**************************************************/
+173
+174        /*Categorical Variable 11 - Stress*/
+175        TITLE 'Univariate Analysis of Categorical Variable - Stress';
+176        PROC FREQ DATA = DMFT4992.DIABETES_DS;
+177        TABLE Stress;
+178        RUN;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+179        ODS GRAPHICS / RESET WIDTH=4.0 IN HEIGHT=3.0 IN IMAGEMAP;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (width=4in, height=3in, format=SVG).
+180        PROC SGPLOT DATA = DMFT4992.DIABETES_DS;
+181        VBAR Stress;
+182        TITLE 'Stress Frequency in DIABETES_DS';
+183        RUN;
+NOTE: PROC SGPLOT data=DMFT4992.DIABETES_DS
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot.svg
+184
+185        /**************************************************/
+186
+187        /*Categorical Variable 12 - UriationFreq*/
+188        TITLE 'Univariate Analysis of Categorical Variable - UriationFreq';
+189        PROC FREQ DATA = DMFT4992.DIABETES_DS;
+190        TABLE UriationFreq;
+191        RUN;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+192        ODS GRAPHICS / RESET WIDTH=4.0 IN HEIGHT=3.0 IN IMAGEMAP;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (width=4in, height=3in, format=SVG).
+193        PROC SGPLOT DATA = DMFT4992.DIABETES_DS;
+194        VBAR UriationFreq;
+195        TITLE 'Urination Frequency in DIABETES_DS';
+196        RUN;
+NOTE: PROC SGPLOT data=DMFT4992.DIABETES_DS
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot.svg
+197
+198        /**************************************************/
+199
+200        /*Categorical Variable 13 - highBP*/
+201        TITLE 'Univariate Analysis of Categorical Variable - highBP';
+202        PROC FREQ DATA = DMFT4992.DIABETES_DS;
+203        TABLE highBP;
+204        RUN;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+205        ODS GRAPHICS / RESET WIDTH=4.0 IN HEIGHT=3.0 IN IMAGEMAP;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (width=4in, height=3in, format=SVG).
+206        PROC SGPLOT DATA = DMFT4992.DIABETES_DS;
+207        VBAR highBP;
+208        TITLE 'Number of Participants with High Blood Pressure in DIABETES_DS';
+209        RUN;
+NOTE: PROC SGPLOT data=DMFT4992.DIABETES_DS
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot.svg
+210
+211        /**************************************************/
+212
+213        /*8.3 - Univariate Analysis on Continuous Variables*/
+214        /*Continuous Variable 1 - BMI*/
+215        PROC MEANS DATA = DMFT4992.DIABETES_DS N NMISS MIN MAX MEAN MEDIAN STD;
+216        VAR BMI;
+217        TITLE 'Univariate Analysis of Continuous Variable - BMI';
+218        RUN;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+219        ODS GRAPHICS / RESET WIDTH=4.0 IN HEIGHT=3.0 IN IMAGEMAP;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (width=4in, height=3in, format=SVG).
+220        PROC SGPLOT DATA = DMFT4992.DIABETES_DS;
+221        HISTOGRAM BMI;
+222        TITLE 'Histogram of BMI Values in DIABETES_DS';
+223        RUN;
+NOTE: PROC SGPLOT data=DMFT4992.DIABETES_DS
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot.svg
+224
+225        /**************************************************/
+226
+227        /*Continuous Variable 2 - Pdiabetes*/
+228        PROC MEANS DATA = DMFT4992.DIABETES_DS N NMISS MIN MAX MEAN MEDIAN STD;
+229        VAR Pdiabetes;
+230        TITLE 'Univariate Analysis of Continuous Variable - Pdiabetes';
+231        RUN;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+232        ODS GRAPHICS / RESET WIDTH=4.0 IN HEIGHT=3.0 IN IMAGEMAP;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (width=4in, height=3in, format=SVG).
+233        PROC SGPLOT DATA = DMFT4992.DIABETES_DS;
+234        HISTOGRAM Pdiabetes;
+235        TITLE 'Histogram of Pdiabetes Values in DIABETES_DS';
+236        RUN;
+NOTE: PROC SGPLOT data=DMFT4992.DIABETES_DS
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot.svg
+237
+238        /**************************************************/
+239
+240        /*Continuous Variable 3 - Pregancies*/
+241        PROC MEANS DATA = DMFT4992.DIABETES_DS N NMISS MIN MAX MEAN MEDIAN STD;
+242        VAR Pregancies;
+243        TITLE 'Univariate Analysis of Continuous Variable - Pregancies';
+244        RUN;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+245        ODS GRAPHICS / RESET WIDTH=4.0 IN HEIGHT=3.0 IN IMAGEMAP;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (width=4in, height=3in, format=SVG).
+246        PROC SGPLOT DATA = DMFT4992.DIABETES_DS;
+247        HISTOGRAM Pregancies;
+248        TITLE 'Histogram of Pregnancies Numbers in DIABETES_DS';
+249        RUN;
+NOTE: PROC SGPLOT data=DMFT4992.DIABETES_DS
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot.svg
+250
+251        /**************************************************/
+252
+253        /*Continuous Variable 4 - Sleep*/
+254        PROC MEANS DATA = DMFT4992.DIABETES_DS N NMISS MIN MAX MEAN MEDIAN STD;
+255        VAR Sleep;
+256        TITLE 'Univariate Analysis of Continuous Variable - Sleep';
+257        RUN;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+258        ODS GRAPHICS / RESET WIDTH=4.0 IN HEIGHT=3.0 IN IMAGEMAP;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (width=4in, height=3in, format=SVG).
+259        PROC SGPLOT DATA = DMFT4992.DIABETES_DS;
+260        HISTOGRAM Sleep;
+261        TITLE 'Histogram of Sleeping Hours in DIABETES_DS';
+262        RUN;
+NOTE: PROC SGPLOT data=DMFT4992.DIABETES_DS
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot.svg
+263
+264        /**************************************************/
+265
+266        /*Continuous Variable 5 - SoundSleep*/
+267        PROC MEANS DATA = DMFT4992.DIABETES_DS N NMISS MIN MAX MEAN MEDIAN STD;
+268        VAR SoundSleep;
+269        TITLE 'Univariate Analysis of Continuous Variable - SoundSleep';
+270        RUN;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+271        ODS GRAPHICS / RESET WIDTH=4.0 IN HEIGHT=3.0 IN IMAGEMAP;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (width=4in, height=3in, format=SVG).
+272        PROC SGPLOT DATA = DMFT4992.DIABETES_DS;
+273        HISTOGRAM SoundSleep;
+274        TITLE 'Histogram of SoundSleep Hours in DIABETES_DS';
+275        RUN;
+NOTE: PROC SGPLOT data=DMFT4992.DIABETES_DS
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot.svg
+276
+277        /**************************************************/
+278

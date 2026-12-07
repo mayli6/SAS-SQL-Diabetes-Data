@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_part1_explore",
+  "source_file": "Part1.sas",
+  "source_blob_sha": "0eebb3c9c59e17b4e270ad11282f2c4a12ffbc39",
+  "source_commit": "98137919a482cf2091456bd6e9bde0d4bf638d46",
+  "notes": "Part1.sas lines 10-255 (sections 8.1-8.3 contents, FREQ+SGPLOT per variable, MEANS+histograms) run unmodified on a 15-row mock DIABETES_DS defined in autoexec.sas; libname DMFT4992 points at '.'"
+}

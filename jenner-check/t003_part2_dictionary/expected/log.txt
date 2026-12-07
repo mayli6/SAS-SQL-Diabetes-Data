@@ -1,0 +1,371 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* mock sample standing in for the external DMFT4992 library (Kaggle diabetes survey shape) */
+5          libname DMFT4992 ".";
+NOTE: Library DMFT4992 assigned path=..
+6
+7          data DMFT4992.DIABETES_DS;
+8            length Age $13 Alcohol $4 BPLevel $8 Diabetic $12 Family_Diabetes $4 Gender $6
+9                   JunkFood $12 PhysicallyActive $12 RegularMedicine $4 Smoking $4 Stress $12
+10                  UriationFreq $12 highBP $4;
+11           input Age $ Alcohol $ BPLevel $ Diabetic $ Family_Diabetes $ Gender $ JunkFood $
+12                 PhysicallyActive $ RegularMedicine $ Smoking $ Stress $ UriationFreq $ highBP $
+13                 BMI Pdiabetes Pregancies Sleep SoundSleep;
+14           datalines;
+30         ;
+31         run;
+NOTE: DATA DMFT4992.DIABETES_DS
+
+NOTE: Processing inline DATALINES (15 lines)
+NOTE: Invalid data for BMI in line 15 78-80.
+RULE:     ----+----1----+----2----+----3----+----4----+----5----+----6----+----7----+----8----+----9----+----0
+15        50-59 no high no yes Male occasionally one_hr no no no sometimes quite_often yes 27 0 0 6 4
+Age=50-59 Alcohol=no BPLevel=high Diabetic=no Family_Diabetes=yes Gender=Male JunkFood=occasionally
+PhysicallyActive=one_hr RegularMedicine=no Smoking=no Stress=no UriationFreq=sometimes highBP=quit BMI=. Pdiabetes=27
+Pregancies=0 Sleep=0 SoundSleep=6 _ERROR_=1 _N_=1
+
+NOTE: The data set DMFT4992.DIABETES_DS has 15 observations and 18 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+32
+33         /* Part 2 starts from the partially cleaned dataset produced by Part 1 */
+34         data DMFT4992.DIABETES_DS_IMP;
+35           set DMFT4992.DIABETES_DS;
+36           if Diabetic = ' ' then Diabetic = 'no';
+37           if BMI = . then BMI = 27;
+38           if Pregancies = . then Pregancies = 0;
+39           if RegularMedicine = 'o' then RegularMedicine = 'no';
+40           BPLevel = lowcase(BPLevel);
+41           length Pdiabetes_new $3;
+42           if Pdiabetes = . then Pdiabetes_new = 'yes'; else Pdiabetes_new = 'no';
+43           drop Pdiabetes;
+44         run;
+NOTE: DATA DMFT4992.DIABETES_DS_IMP
+
+
+NOTE: There were 15 observations read from the data set DMFT4992.DIABETES_DS.
+NOTE: The data set DMFT4992.DIABETES_DS_IMP has 15 observations and 18 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+45
+46         /*~~~~~~~~~~~ CHAPTER 4: Data Dictionary ~~~~~~~~~~~*/
+47
+48         /* 4.1 - Structure of Dictionary Table */
+49
+50         PROC SQL;
+51
+52         DESCRIBE TABLE DICTIONARY.TABLES;
+53
+54         QUIT;
+NOTE: PROC SQL 
+
+NOTE: SQL table DICTIONARY.TABLES was created like:
+create table DICTIONARY.TABLES
+ (
+ libname char(8) label='Library Name',
+ memname char(32) label='Member Name',
+ memtype char(8) label='Member Type',
+ dbms_memtype char(32) label='DBMS Member Type',
+ memlabel char(256) label='Data Set Label',
+ typemem char(8) label='Data Set Type',
+ crdate num format=DATETIME informat=DATETIME label='Date Created',
+ modate num format=DATETIME informat=DATETIME label='Date Modified',
+ nobs num label='Number of Physical Observations',
+ obslen num label='Observation Length',
+ nvar num label='Number of Variables',
+ protect char(3) label='Type of Password Protection',
+ compress char(8) label='Compression Routine',
+ encrypt char(8) label='Encryption',
+ npage num label='Number of Pages',
+ filesize num label='Size of File',
+ pcompress num label='Percent Compression',
+ reuse char(3) label='Reuse Space',
+ bufsize num label='Bufsize',
+ delobs num label='Number of Deleted Observations',
+ nlobs num label='Number of Logical Observations',
+ maxvar num label='Longest variable name',
+ maxlabel num label='Longest label',
+ maxgen num label='Maximum number of generations',
+ gen num label='Generation number',
+ attr char(3) label='Data Set Attributes',
+ indxtype char(9) label='Type of Indexes',
+ datarep char(32) label='Data Representation',
+ sortname char(8) label='Name of Collating Sequence',
+ sorttype char(4) label='Sorting Type',
+ sortchar char(8) label='Charset Sorted By',
+ reqvector char(24) format=$HEX48 informat=$HEX48 label='Requirements Vector',
+ datarepname char(170) label='Data Representation Name',
+ encoding char(256) label='Data Encoding',
+ audit char(8) label='Audit Trail Active?',
+ audit_before char(8) label='Audit Before Image?',
+ audit_admin char(8) label='Audit Admin Image?',
+ audit_error char(8) label='Audit Error Image?',
+ audit_data char(8) label='Audit Data Image?',
+ num_character num label='Number of Character Variables',
+ num_numeric num label='Number of Numeric Variables'
+ );
+NOTE: PROC SQL statement used.
+55
+56         /**************************************************/
+57
+58         /* 4.2 - Dictionary Table: Display of Datasets Stored in DMFT4992 Library */
+59
+60         TITLE1 'Dictionary Table:';
+61         TITLE2 'Display of Datasets Stored in DMFT4992 Library';
+62
+63         PROC SQL;
+64
+65         SELECT
+66         libname Label 'Library Name',
+67         memname Label 'Member Name',
+68         crdate Label 'Date Created',
+69         nobs Label 'Number of Physical Observations',
+70         nvar Label 'Number of Variables',
+71         num_character Label 'Number of Character Variables',
+72         num_numeric Label 'Number of Numeric Variables'
+73         FROM DICTIONARY.TABLES
+74         WHERE libname EQ 'DMFT4992';
+75
+76         QUIT;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+77
+78         /**************************************************/
+79
+80         /* 4.3 - Dictionary Table: List of All Dictionary Tables */
+81
+82         TITLE1 'Dictionary Table:';
+83         TITLE2 'List of All Dictionary Tables';
+84
+85         PROC SQL;
+86
+87         SELECT *
+88         FROM dictionary.dictionaries;
+89
+90         QUIT;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+91
+92         /**************************************************/
+93
+94         /* 4.4 - View: List of All View Objects in Data Dictionary */
+95         /* (Before Creating a New View) */
+96
+97         TITLE1 'View:';
+98         TITLE2 'List of All View Objects in Data Dictionary';
+99
+100        PROC SQL;
+101
+102        SELECT *
+103        FROM dictionary.members
+104        WHERE memtype EQ 'VIEW';
+105
+106        QUIT;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+107
+108        /**************************************************/
+109
+110        /* 4.5 - View: Formation of a New View from Dataset */
+111
+112        TITLE1 'View:';
+113        TITLE2 'Formation of a New View from Dataset';
+114
+115        PROC SQL;
+116
+117        CREATE VIEW DMFT4992.DIABETES_DS_IMP_VIEW_GABP AS
+118        SELECT Gender, Age, BPLevel
+119        FROM DMFT4992.DIABETES_DS_IMP
+120        WHERE ( BPLevel EQ 'high' );
+121
+122        QUIT;
+NOTE: PROC SQL 
+
+NOTE: View DMFT4992.DIABETES_DS_IMP_VIEW_GABP created.
+NOTE: PROC SQL statement used.
+123
+124        /**************************************************/
+125
+126        /* 4.6 - View: List of Contents in View Object */
+127
+128        TITLE1 'View:';
+129        TITLE2 'List of Contents in View Object';
+130
+131        PROC SQL;
+132
+133        SELECT *
+134        FROM DMFT4992.DIABETES_DS_IMP_VIEW_GABP;
+135
+136        QUIT;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+137
+138        /**************************************************/
+139
+140        /* 4.7 - List of All View Objects in Data Dictionary */
+141        /* (After Creating a New View) */
+142
+143        TITLE1 'View:';
+144        TITLE2 'List of All View Objects in Data Dictionary';
+145
+146        PROC SQL;
+147
+148        SELECT *
+149        FROM dictionary.members
+150        WHERE memtype EQ 'VIEW';
+151
+152        QUIT;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+153
+154        /**************************************************/
+155
+156        /* 4.8 - Dataset: List of All Datasets in Data Dictionary */
+157
+158        TITLE1 'Dataset:';
+159        TITLE2 'List of All Datasets in Data Dictionary';
+160
+161        PROC SQL;
+162
+163        SELECT *
+164        FROM dictionary.members
+165        WHERE memtype EQ 'DATA';
+166
+167        QUIT;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+168
+169        /**************************************************/
+170
+171        /* 4.9 - Dataset: Change of Variable Name */
+172
+173        DATA DMFT4992.DIABETES_DS_IMP_NEW (RENAME=(Pregancies=Pregnancies));
+174
+175        SET DMFT4992.DIABETES_DS_IMP;
+176
+177        RUN;
+NOTE: DATA DMFT4992.DIABETES_DS_IMP_NEW
+
+
+NOTE: There were 15 observations read from the data set DMFT4992.DIABETES_DS_IMP.
+NOTE: The data set DMFT4992.DIABETES_DS_IMP_NEW has 15 observations and 18 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+178
+179        /**************************************************/
+180
+181        /* 4.10.1 - Before Labelling: Display of Dataset Structure */
+182
+183        PROC SQL;
+184
+185        DESCRIBE TABLE DMFT4992.DIABETES_DS_IMP_NEW;
+186
+187        QUIT;
+NOTE: PROC SQL 
+
+NOTE: SQL table DMFT4992.DIABETES_DS_IMP_NEW was created like:
+create table DMFT4992.DIABETES_DS_IMP_NEW
+ (
+ Age char(13),
+ Alcohol char(4),
+ BPLevel char(8),
+ Diabetic char(12),
+ Family_Diabetes char(4),
+ Gender char(6),
+ JunkFood char(12),
+ PhysicallyActive char(12),
+ RegularMedicine char(4),
+ Smoking char(4),
+ Stress char(12),
+ UriationFreq char(12),
+ highBP char(4),
+ BMI num,
+ Pregnancies num,
+ Sleep num,
+ SoundSleep num,
+ Pdiabetes_new char(3)
+ );
+NOTE: PROC SQL statement used.
+188
+189        /**************************************************/
+190
+191        /* 4.10.2 - Before Labelling: Display of Dataset Contents */
+192
+193        TITLE1 'Before Labelling:';
+194        TITLE2 'Display of Dataset Contents';
+195
+196        PROC SQL;
+197
+198        SELECT *
+199        FROM DMFT4992.DIABETES_DS_IMP_NEW;
+200
+201        QUIT;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+202
+203        /**************************************************/
+204
+205        /* 4.10.4 - After Labelling: Display of Dataset Structure */
+206
+207        PROC SQL;
+208
+209        DESCRIBE TABLE DMFT4992.DIABETES_DS_IMP_NEW;
+210
+211        QUIT;
+NOTE: PROC SQL 
+
+NOTE: SQL table DMFT4992.DIABETES_DS_IMP_NEW was created like:
+create table DMFT4992.DIABETES_DS_IMP_NEW
+ (
+ Age char(13),
+ Alcohol char(4),
+ BPLevel char(8),
+ Diabetic char(12),
+ Family_Diabetes char(4),
+ Gender char(6),
+ JunkFood char(12),
+ PhysicallyActive char(12),
+ RegularMedicine char(4),
+ Smoking char(4),
+ Stress char(12),
+ UriationFreq char(12),
+ highBP char(4),
+ BMI num,
+ Pregnancies num,
+ Sleep num,
+ SoundSleep num,
+ Pdiabetes_new char(3)
+ );
+NOTE: PROC SQL statement used.
+212
+213        /**************************************************/
+214
+215        /* 4.10.5 - After Labelling: Display of Dataset Contents */
+216
+217        TITLE1 'After Labelling:';
+218        TITLE2 'Display of Dataset Contents';
+219
+220        PROC SQL;
+221
+222        SELECT *
+223        FROM DMFT4992.DIABETES_DS_IMP_NEW;
+224
+225        QUIT;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+226
+227        /**************************************************/
+228

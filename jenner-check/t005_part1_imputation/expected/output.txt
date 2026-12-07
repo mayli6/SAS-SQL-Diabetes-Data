@@ -1,0 +1,97 @@
+                             List of Observations with Missing Values in Diabetic Variable                             1
+                                                                                    08:00 Monday, December 7, 2026
+
+Age            Alcohol  BPLevel   Diabetic      Family_Diabetes  Gender  JunkFood      PhysicallyActive  RegularMedicine  Smoking  Stress        UriationFreq  highBP       BMI  Pdiabetes  Pregancies     Sleep  SoundSleep
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+50-59          no       normal                  no               Female  occasionally  one_hr            no               no       sometimes     not_much      no            26          0           .         7           5
+
+                                                     -----END-----
+
+                            Number of Observations with Missing Values in Diabetic Variable                            2
+                                                                                    08:00 Monday, December 7, 2026
+
+   Number of
+Observations
+------------
+           1
+
+                                                     -----END-----
+
+                                   Contents in DIABETES_DS_IMP_DIABETIC_MODE Dataset                                   3
+                                                                                    08:00 Monday, December 7, 2026
+
+Diabetic      No_of_participants
+--------------------------------
+no                             9
+yes                            5
+
+                                                     -----END-----
+
+                            Number of Observations with Missing Values in Diabetic Variable                            4
+                                                                                    08:00 Monday, December 7, 2026
+
+   Number of
+Observations
+------------
+           0
+
+                                                     -----END-----
+
+                                List of Observations with Missing Values in BMI Variable                               5
+                                                                                    08:00 Monday, December 7, 2026
+
+Age            Alcohol  BPLevel   Diabetic      Family_Diabetes  Gender  JunkFood      PhysicallyActive  RegularMedicine  Smoking  Stress        UriationFreq  highBP       BMI  Pdiabetes  Pregancies     Sleep  SoundSleep
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+50-59          no       high      no            yes              Male    occasionally  one_hr            no               no       no            sometimes     quit           .         27           0         0           6
+40-49          no       low       no            yes              Female  occasionally  less_than_ha      no               no       sometimes     not_much      no             .          0           2         8           6
+
+                                                     -----END-----
+
+                               Number of Observations with Missing Values in BMI Variable                              6
+                                                                                    08:00 Monday, December 7, 2026
+
+   Number of
+Observations
+------------
+           2
+
+                                                     -----END-----
+
+                               Number of Observations with Missing Values in BMI Variable                              7
+                                                                                    08:00 Monday, December 7, 2026
+
+   Number of
+Observations
+------------
+           0
+
+                                                     -----END-----
+
+                            List of Observations with Missing Values in Pregancies Variable                            8
+                                                                                    08:00 Monday, December 7, 2026
+
+Age            Alcohol  BPLevel   Diabetic      Family_Diabetes  Gender  JunkFood      PhysicallyActive  RegularMedicine  Smoking  Stress        UriationFreq  highBP       BMI  Pdiabetes  Pregancies     Sleep  SoundSleep
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+50-59          no       normal    no            no               Female  occasionally  one_hr            no               no       sometimes     not_much      no            26          0           .         7           5
+
+                                                     -----END-----
+
+                           Number of Observations with Missing Values in Pregancies Variable                           9
+                                                                                    08:00 Monday, December 7, 2026
+
+   Number of
+Observations
+------------
+           1
+
+                                                     -----END-----
+
+                           Number of Observations with Missing Values in Pregancies Variable                          10
+                                                                                    08:00 Monday, December 7, 2026
+
+   Number of
+Observations
+------------
+           0
+
+                                                     -----END-----

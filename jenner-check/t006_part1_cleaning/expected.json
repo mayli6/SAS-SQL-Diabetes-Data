@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-07T08:00:11.651462Z",
+  "_captured_run_id": "r_e9bc0b947711403c96f6c59a51d232bd",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set DMFT4992.DIABETES_DS has 15 observations and 18 variables.",
+    "NOTE: The data set DMFT4992.DIABETES_DS_IMP has 15 observations and 18 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

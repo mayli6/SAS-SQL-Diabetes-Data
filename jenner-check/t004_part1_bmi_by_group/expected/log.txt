@@ -1,0 +1,78 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* mock sample standing in for the external DMFT4992 library (Kaggle diabetes survey shape) */
+5          libname DMFT4992 ".";
+NOTE: Library DMFT4992 assigned path=..
+6
+7          data DMFT4992.DIABETES_DS;
+8            length Age $13 Alcohol $4 BPLevel $8 Diabetic $12 Family_Diabetes $4 Gender $6
+9                   JunkFood $12 PhysicallyActive $12 RegularMedicine $4 Smoking $4 Stress $12
+10                  UriationFreq $12 highBP $4;
+11           input Age $ Alcohol $ BPLevel $ Diabetic $ Family_Diabetes $ Gender $ JunkFood $
+12                 PhysicallyActive $ RegularMedicine $ Smoking $ Stress $ UriationFreq $ highBP $
+13                 BMI Pdiabetes Pregancies Sleep SoundSleep;
+14           datalines;
+30         ;
+31         run;
+NOTE: DATA DMFT4992.DIABETES_DS
+
+NOTE: Processing inline DATALINES (15 lines)
+NOTE: Invalid data for BMI in line 15 78-80.
+RULE:     ----+----1----+----2----+----3----+----4----+----5----+----6----+----7----+----8----+----9----+----0
+15        50-59 no high no yes Male occasionally one_hr no no no sometimes quite_often yes 27 0 0 6 4
+Age=50-59 Alcohol=no BPLevel=high Diabetic=no Family_Diabetes=yes Gender=Male JunkFood=occasionally
+PhysicallyActive=one_hr RegularMedicine=no Smoking=no Stress=no UriationFreq=sometimes highBP=quit BMI=. Pdiabetes=27
+Pregancies=0 Sleep=0 SoundSleep=6 _ERROR_=1 _N_=1
+
+NOTE: The data set DMFT4992.DIABETES_DS has 15 observations and 18 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+32
+33         /*8.5 - Bivariate Analysis on Continuous and Categorical Variables*/
+34         /*8.5.1 - Bivariate Analysis on BMI vs Gender*/
+35         TITLE1 'Bivariate Analysis of Variables:';
+36         TITLE2 'BMI (Continuous) vs Gender (Categorical)';
+37
+38         PROC MEANS DATA = DMFT4992.DIABETES_DS;
+39         CLASS Gender; /*Categorical*/
+40         VAR BMI; /*Continuous*/
+41         RUN;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+42
+43         PROC SGPLOT DATA = DMFT4992.DIABETES_DS;
+44         VBOX BMI / CATEGORY = Gender;
+45         /*LL X-AXIS CI Y-AXIS*/
+46         TITLE 'Box Plots for Bivariate Analysis on BMI and Gender Variables';
+47         RUN;
+NOTE: PROC SGPLOT data=DMFT4992.DIABETES_DS
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot.svg
+48
+49         /**************************************************/
+50
+51         /*8.5.2 - Bivariate Analysis on Sleep vs Diabetic*/
+52         TITLE1 'Bivariate Analysis of Variables:';
+53         TITLE2 'Sleep (Continuous) vs Diabetic (Categorical)';
+54
+55         PROC MEANS DATA = DMFT4992.DIABETES_DS;
+56         CLASS Diabetic; /*Categorical*/
+57         VAR Sleep; /*Continuous*/
+58         RUN;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+59
+60         PROC SGPLOT DATA = DMFT4992.DIABETES_DS;
+61         VBOX Sleep / CATEGORY = Diabetic;
+62         /*LL X-AXIS CI Y-AXIS*/
+63         TITLE 'Box Plots for Bivariate Analysis on Sleep and Diabetic Variables';
+64         RUN;
+NOTE: PROC SGPLOT data=DMFT4992.DIABETES_DS
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot1.svg
+65
+66         /**************************************************/
+67

@@ -1,0 +1,31 @@
+                                            Bivariate Analysis of Variables:        08:00 Monday, December 7, 2026     1
+                                        BMI (Continuous) vs Gender (Categorical)
+
+                                                  The MEANS Procedure
+
+                                               Analysis Variable : BMI
+
+                              N
+                  Gender    Obs     N            Mean         Std Dev         Minimum         Maximum
+                  -----------------------------------------------------------------------------------
+                  Female      7     6      26.5000000       3.8340579      23.0000000      33.0000000
+
+                  Male        8     7      28.2857143       4.2314019      22.0000000      35.0000000
+                  -----------------------------------------------------------------------------------
+
+
+                                            Bivariate Analysis of Variables:        08:00 Monday, December 7, 2026     2
+                                      Sleep (Continuous) vs Diabetic (Categorical)
+
+                                                  The MEANS Procedure
+
+                                              Analysis Variable : Sleep
+
+                                 N
+               Diabetic        Obs     N            Mean         Std Dev         Minimum         Maximum
+               -----------------------------------------------------------------------------------------
+               no                9     9       6.6666667       2.6457513       0.0000000       9.0000000
+
+               yes               5     5       6.4000000       1.1401754       5.0000000       8.0000000
+               -----------------------------------------------------------------------------------------
+

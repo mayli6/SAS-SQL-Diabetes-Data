@@ -1,0 +1,7 @@
+{
+  "bundle": "t005_part1_imputation",
+  "source_file": "Part1.sas",
+  "source_blob_sha": "0eebb3c9c59e17b4e270ad11282f2c4a12ffbc39",
+  "source_commit": "98137919a482cf2091456bd6e9bde0d4bf638d46",
+  "notes": "Part1.sas lines 335-553 (sections 8.6.2-8.6.5, SQL mode imputation, PROC STDIZE REPONLY) unmodified on the mock DIABETES_DS"
+}
